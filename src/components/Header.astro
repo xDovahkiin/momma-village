@@ -102,7 +102,7 @@ const resources = [
     transition: color var(--transition), background var(--transition);
   }
   .search-btn:hover { color: var(--color-text); background: rgba(0, 0, 0, 0.04); }
-  .main-nav ul { display: flex; list-style: none; gap: 1.75rem; }
+  .main-nav > ul { display: flex; align-items: center; list-style: none; gap: 1.75rem; margin: 0; padding: 0; }
   .main-nav a, .main-nav summary {
     font-size: 0.8125rem;
     font-weight: 500;
@@ -112,7 +112,7 @@ const resources = [
     transition: color var(--transition);
   }
   .main-nav a:hover, .main-nav summary:hover { color: var(--color-accent-hover); }
-  .nav-dropdown { position: relative; }
+  .dropdown-item { display: flex; align-items: center; }\n  .nav-dropdown { position: relative; margin: 0; }
   .nav-dropdown summary {
     display: flex;
     align-items: center;
@@ -133,7 +133,7 @@ const resources = [
   .nav-dropdown[open] .chevron { transform: rotate(225deg) translate(-1px, -1px); }
   .main-nav .dropdown-menu {
     position: absolute;
-    top: calc(100% + 1.1rem);
+    top: 100%;
     left: 50%;
     transform: translateX(-50%);
     display: block;
