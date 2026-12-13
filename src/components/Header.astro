@@ -32,20 +32,20 @@ const resources = [
       <ul>
         <li><a href="/">HOME</a></li>
         <li class="dropdown-item">
-          <details class="nav-dropdown">
-            <summary>VILLAGES <span class="chevron" aria-hidden="true"></span></summary>
+          <div class="nav-dropdown">
+            <button class="dropdown-trigger" type="button" aria-expanded="false">VILLAGES <span class="chevron" aria-hidden="true"></span></button>
             <ul class="dropdown-menu">
               {villages.map(([label, href]) => <li><a href={href}>{label}<span aria-hidden="true">›</span></a></li>)}
             </ul>
-          </details>
+          </div>
         </li>
         <li class="dropdown-item">
-          <details class="nav-dropdown">
-            <summary>RESOURCES <span class="chevron" aria-hidden="true"></span></summary>
+          <div class="nav-dropdown">
+            <button class="dropdown-trigger" type="button" aria-expanded="false">RESOURCES <span class="chevron" aria-hidden="true"></span></button>
             <ul class="dropdown-menu resources-menu">
               {resources.map(([label, href]) => <li><a href={href}>{label}<span aria-hidden="true">›</span></a></li>)}
             </ul>
-          </details>
+          </div>
         </li>
         <li><a href="/under-development">SHOP</a></li>
         <li><a href="/under-development">ABOUT</a></li>
@@ -67,6 +67,55 @@ const resources = [
     </button>
   </div>
 </header>
+
+<script>
+  const dropdownItems = Array.from(document.querySelectorAll('.dropdown-item'));
+
+  const closeDropdowns = (except = null) => {
+    dropdownItems.forEach((item) => {
+      if (item !== except) {
+        item.classList.remove('is-open');
+        item.querySelector('.dropdown-trigger')?.setAttribute('aria-expanded', 'false');
+      }
+    });
+  };
+
+  dropdownItems.forEach((item) => {
+    const trigger = item.querySelector('.dropdown-trigger');
+
+    item.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse' || event.pointerType === 'pen') {
+        closeDropdowns(item);
+        item.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    });
+
+    item.addEventListener('pointerleave', (event) => {
+      if (event.pointerType === 'mouse' || event.pointerType === 'pen') {
+        item.classList.remove('is-open');
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    trigger.addEventListener('click', () => {
+      const shouldOpen = !item.classList.contains('is-open');
+      closeDropdowns();
+      if (shouldOpen) {
+        item.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('.dropdown-item')) closeDropdowns();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeDropdowns();
+  });
+</script>
 
 <style>
   .site-header {
@@ -113,15 +162,24 @@ const resources = [
   }
   .main-nav a:hover, .main-nav summary:hover { color: var(--color-accent-hover); }
   .dropdown-item { display: flex; align-items: center; }\n  .nav-dropdown { position: relative; margin: 0; }
-  .nav-dropdown summary {
+  .dropdown-trigger {
     display: flex;
     align-items: center;
     gap: 0.45rem;
-    cursor: pointer;
-    list-style: none;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-nav);
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--transition);
   }
-  .nav-dropdown summary::-webkit-details-marker { display: none; }
+  .dropdown-trigger:hover { color: var(--color-accent-hover); }
   .chevron {
     width: 6px;
     height: 6px;
@@ -130,7 +188,7 @@ const resources = [
     transform: rotate(45deg) translateY(-2px);
     transition: transform var(--transition);
   }
-  .nav-dropdown[open] .chevron { transform: rotate(225deg) translate(-1px, -1px); }
+  .dropdown-item.is-open .chevron { transform: rotate(225deg) translate(-1px, -1px); }
   .main-nav .dropdown-menu {
     position: absolute;
     top: 100%;
@@ -146,7 +204,7 @@ const resources = [
     border-radius: 3px;
     box-shadow: 0 12px 28px rgba(0,0,0,0.10);
   }
-  .main-nav .dropdown-menu li a {
+  .dropdown-item.is-open .dropdown-menu { display: block; }\n  .main-nav .dropdown-menu li a {
     display: flex;
     justify-content: space-between;
     align-items: center;
