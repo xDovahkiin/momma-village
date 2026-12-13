@@ -15,12 +15,14 @@ interface Props {
   label: string;
   href: string;
   size?: 'md' | 'lg';
+  shape?: 'circle' | 'heart';
 }
 
-const { label, href, size = 'md' } = Astro.props;
+const { label, href, size = 'md', shape = 'circle' } = Astro.props;
 ---
 
-<a href={href} class:list={['circle-btn', size]}>
+<a href={href} class:list={['circle-btn', size, shape]}>
+  {shape === "heart" && <svg class="heart-outline" viewBox="0 0 180 180" aria-hidden="true"><path d="M90 166 C78 155 5 108 5 58 C5 10 62 1 90 40 C118 1 175 10 175 58 C175 108 102 155 90 166 Z" fill="white" stroke="black" stroke-width="2" stroke-linejoin="round" /></svg>}
   <span class="circle-label">{label}</span>
 </a>
 
@@ -64,6 +66,18 @@ const { label, href, size = 'md' } = Astro.props;
     transform: translateY(-3px);
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
   }
+
+  .circle-btn.heart, .circle-btn.heart:hover {
+    position: relative;
+    background: transparent;
+    color: #000;
+    box-shadow: none;
+    border-radius: 0;
+    isolation: isolate;
+  }
+  .heart-outline { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; filter: drop-shadow(0 5px 8px rgba(0,0,0,.1)); }
+  .heart .circle-label { max-width: 76%; padding: 0; transform: translateY(-5px); }
+  .heart:focus-visible { outline: 2px solid #000; outline-offset: 3px; }
 
   @media (max-width: 600px) {
     .circle-btn.md,
