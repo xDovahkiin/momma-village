@@ -1,0 +1,81 @@
+/* ============================================================
+   Momma Village – Global Styles
+   Soft, airy, modern aesthetic matching the Wix design
+   ============================================================ */
+
+:root {
+  /* Color palette */
+  --color-bg: #ffffff;
+  --color-bg-soft: #fafafa;
+  --color-bg-footer: #cce8f5;          /* soft light blue from Wix footer */
+  --color-text: #2c2c2c;
+  --color-text-muted: #5a5a5a;
+  --color-accent: #f5d76e;             /* soft yellow used for circles */
+  --color-accent-hover: #f0c94a;
+  --color-primary: #1a1a2e;            /* deep navy for titles */
+  --color-nav: #2c2c2c;
+  --color-white: #ffffff;
+
+  /* Typography */
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+
+  /* Spacing & layout */
+  --max-width: 1200px;
+  --header-height: 72px;
+  --radius-circle: 50%;
+  --transition: 0.25s ease;
+}
+
+/* Reset & base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Utility */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Screen-reader only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

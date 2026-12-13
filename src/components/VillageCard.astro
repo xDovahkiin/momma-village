@@ -1,0 +1,89 @@
+---
+/* ============================================================
+   VillageCard.astro
+   Single card used in the "Villages" grid.
+
+   PROPS:
+   - title   : string  (e.g. "POSTPARTUM VILLAGE")
+   - href    : string  (destination – currently placeholders)
+   - image   : string  (path or URL to background image)
+   - alt     : string  (alt text for the image)
+
+   All six cards currently link to placeholder routes.
+   Update the href values in index.astro when ready.
+   ============================================================ */
+
+interface Props {
+  title: string;
+  href: string;
+  image: string;
+  alt?: string;
+}
+
+const { title, href, image, alt = title } = Astro.props;
+---
+
+<a href={href} class="village-card">
+  <div class="card-bg" style={`background-image: url(${image})`} role="img" aria-label={alt}></div>
+  <div class="card-overlay"></div>
+  <h3 class="card-title">{title}</h3>
+</a>
+
+<style>
+  .village-card {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 4px;
+    text-decoration: none;
+    color: white;
+  }
+
+  .card-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.5s ease;
+  }
+
+  .card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.55) 0%,
+      rgba(0, 0, 0, 0.2) 50%,
+      rgba(0, 0, 0, 0.1) 100%
+    );
+    transition: background 0.3s ease;
+  }
+
+  .card-title {
+    position: absolute;
+    bottom: 1.25rem;
+    left: 1.25rem;
+    right: 1.25rem;
+    font-family: var(--font-sans);
+    font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+    z-index: 2;
+  }
+
+  /* Hover effects */
+  .village-card:hover .card-bg {
+    transform: scale(1.05);
+  }
+  .village-card:hover .card-overlay {
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.65) 0%,
+      rgba(0, 0, 0, 0.3) 50%,
+      rgba(0, 0, 0, 0.15) 100%
+    );
+  }
+</style>

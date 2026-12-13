@@ -1,0 +1,76 @@
+---
+/* ============================================================
+   CircleButton.astro
+   Large yellow circular call-to-action buttons.
+
+   Used for:
+   - "JOIN OUR VILLAGES"  (overlaps bottom of hero)
+   - "ABOUT MOMMA VILLAGE"
+   - "OUR RESOURCES"
+
+   All hrefs are currently placeholders.
+   ============================================================ */
+
+interface Props {
+  label: string;
+  href: string;
+  size?: 'md' | 'lg';
+}
+
+const { label, href, size = 'md' } = Astro.props;
+---
+
+<a href={href} class:list={['circle-btn', size]}>
+  <span class="circle-label">{label}</span>
+</a>
+
+<style>
+  .circle-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-accent);
+    color: var(--color-primary);
+    border-radius: 50%;
+    text-align: center;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.25;
+    transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  }
+
+  .circle-btn.md {
+    width: 160px;
+    height: 160px;
+    font-size: 0.95rem;
+  }
+
+  .circle-btn.lg {
+    width: 180px;
+    height: 180px;
+    font-size: 1.05rem;
+  }
+
+  .circle-label {
+    padding: 0 1rem;
+    max-width: 90%;
+  }
+
+  .circle-btn:hover {
+    background: var(--color-accent-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+  }
+
+  @media (max-width: 600px) {
+    .circle-btn.md,
+    .circle-btn.lg {
+      width: 140px;
+      height: 140px;
+      font-size: 0.85rem;
+    }
+  }
+</style>

@@ -17,9 +17,6 @@
     "@astrojs/cloudflare": "^14.2.5",
     "astro": "^7.2.9"
   },
-  "allowScripts": {
-    "esbuild": true
-  },
   "devDependencies": {
     "wrangler": "^4.127.1"
   }

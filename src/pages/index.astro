@@ -1,12 +1,195 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+/* ============================================================
+   index.astro  –  HOME PAGE
+   Recreates the layout from the Wix design.
 
-// Momma Village Test - Bubs YOU ARE SUPER HOTT
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+   SECTION MAP
+   1. Header ............... navigation + search + cart
+   2. Hero ................. family photo + title overlay
+   3. Join CTA ............. yellow circle "JOIN OUR VILLAGES"
+   4. Villages grid ........ 6 cards (Teen → Preteen)
+   5. Two circle buttons ... About + Resources
+   6. Footer ............... socials + copyright
+   + FloatingElements ...... right-side socials + Let's Chat!
+
+   ALL LINKS ARE PLACEHOLDERS
+   Update the href values below (and in Header.astro /
+   FloatingElements.astro) when the real pages are ready.
+   Comments mark each one.
+   ============================================================ */
+
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import VillageCard from '../components/VillageCard.astro';
+import CircleButton from '../components/CircleButton.astro';
+import Footer from '../components/Footer.astro';
+import FloatingElements from '../components/FloatingElements.astro';
+
+/* ----------------------------------------------------------
+   Village cards data
+   Update the `href` for each when the individual village
+   pages exist. Images currently use Unsplash placeholders
+   that match the mood of the Wix originals – swap them
+   for your own photos later.
+   ---------------------------------------------------------- */
+const villages = [
+  {
+    title: 'TEEN VILLAGE',
+    href: '/villages/teen',          // ← placeholder
+    image: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80',
+    alt: 'Teenagers together',
+  },
+  {
+    title: 'PREGNANCY VILLAGE',
+    href: '/villages/pregnancy',     // ← placeholder
+    image: 'https://images.unsplash.com/photo-1493894473891-75fb7e3c6c6b?w=800&q=80',
+    alt: 'Expecting mother',
+  },
+  {
+    title: 'POSTPARTUM VILLAGE',
+    href: '/villages/postpartum',    // ← placeholder
+    image: 'https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=800&q=80',
+    alt: 'New mother with baby',
+  },
+  {
+    title: 'BABY VILLAGE',
+    href: '/villages/baby',          // ← placeholder
+    image: 'https://images.unsplash.com/photo-1519689680058-324335c77eba?w=800&q=80',
+    alt: 'Baby',
+  },
+  {
+    title: 'TODDLER VILLAGE',
+    href: '/villages/toddler',       // ← placeholder
+    image: 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=800&q=80',
+    alt: 'Toddler playing',
+  },
+  {
+    title: 'PRETEEN VILLAGE',
+    href: '/villages/preteen',       // ← placeholder
+    image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&q=80',
+    alt: 'Preteen kids',
+  },
+];
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Momma Village – Home">
+  <Header />
+
+  <main>
+    <!-- ========== 2. HERO ========== -->
+    <Hero />
+
+    <!-- ========== 3. JOIN OUR VILLAGES CTA ========== -->
+    <!--
+      This yellow circle sits between the hero and the grid.
+      LINK: /join   ← placeholder – change when ready
+    -->
+    <div class="join-cta-wrap">
+      <CircleButton
+        label="JOIN OUR VILLAGES"
+        href="/join"
+        size="lg"
+      />
+    </div>
+
+    <!-- ========== 4. VILLAGES GRID ========== -->
+    <section class="villages-section">
+      <div class="container">
+        <div class="villages-grid">
+          {villages.map((v) => (
+            <VillageCard
+              title={v.title}
+              href={v.href}
+              image={v.image}
+              alt={v.alt}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 5. ABOUT + RESOURCES CIRCLES ========== -->
+    <section class="circles-section">
+      <div class="container circles-row">
+        <!--
+          LINK: /about   ← placeholder
+          (same destination as the ABOUT nav item)
+        -->
+        <CircleButton
+          label="ABOUT MOMMA VILLAGE"
+          href="/about"
+          size="lg"
+        />
+
+        <!--
+          LINK: /resources   ← placeholder
+        -->
+        <CircleButton
+          label="OUR RESOURCES"
+          href="/resources"
+          size="lg"
+        />
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <!-- Floating socials + Let's Chat button (right side) -->
+  <FloatingElements />
 </Layout>
+
+<style>
+  /* ---- Join CTA that sits under the hero ---- */
+  .join-cta-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: -90px;          /* pull up so it overlaps the hero */
+    margin-bottom: 3rem;
+    position: relative;
+    z-index: 5;
+  }
+
+  /* ---- Villages grid ---- */
+  .villages-section {
+    padding: 1rem 0 3rem;
+  }
+
+  .villages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  /* ---- About / Resources circles ---- */
+  .circles-section {
+    padding: 3rem 0 2rem;
+  }
+
+  .circles-row {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    flex-wrap: wrap;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .villages-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .villages-grid {
+      grid-template-columns: 1fr;
+    }
+    .join-cta-wrap {
+      margin-top: -70px;
+    }
+    .circles-row {
+      gap: 2rem;
+    }
+  }
+</style>
