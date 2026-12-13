@@ -38,26 +38,53 @@
   </div>
 </section>
 
+
 <script>
-  // Light parallax on the hero image while scrolling
   const heroWrap = document.getElementById('hero-image-wrap');
   const hero = document.getElementById('hero');
 
-  if (heroWrap && hero) {
-    const onScroll = () => {
-      const rect = hero.getBoundingClientRect();
-      // Only apply while the hero is in view
-      if (rect.bottom > 0 && rect.top < window.innerHeight) {
-        const scrolled = window.scrollY;
-        // Move the image slightly slower than the scroll (parallax)
-        heroWrap.style.transform = `translateY(${scrolled * 0.25}px)`;
+  const prefersReducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+
+  if (heroWrap && hero && !prefersReducedMotion) {
+    let animationFrame: number | null = null;
+
+    const updateParallax = () => {
+      animationFrame = null;
+
+      const heroHeight = hero.offsetHeight;
+      const heroTop = hero.getBoundingClientRect().top;
+
+      // How far the hero has scrolled past the top of the viewport
+      const distanceScrolled = Math.max(0, -heroTop);
+
+      // Background moves at 80% of foreground speed
+      const movement = Math.min(
+        distanceScrolled * 0.5,
+        heroHeight * 0.5
+      );
+
+      heroWrap.style.transform =
+        `translate3d(0, ${movement}px, 0)`;
+    };
+
+    const requestUpdate = () => {
+      if (animationFrame === null) {
+        animationFrame = requestAnimationFrame(updateParallax);
       }
     };
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll(); // run once on load
+    window.addEventListener('scroll', requestUpdate, {
+      passive: true
+    });
+
+    window.addEventListener('resize', requestUpdate);
+
+    updateParallax();
   }
 </script>
+
 
 <style>
   .hero {
@@ -69,11 +96,11 @@
     align-items: flex-end;
   }
 
-  .hero-image-wrap {
-    position: absolute;
-    inset: -40px 0 0 0; /* extra height so parallax has room to move */
-    will-change: transform;
-  }
+ .hero-image-wrap {
+  position: absolute;
+  inset: -20% 0;
+  will-change: transform;
+}
 
   .hero-image {
     width: 100%;
