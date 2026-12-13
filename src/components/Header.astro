@@ -98,7 +98,9 @@ const resources = [
       }
     });
 
-    trigger.addEventListener('click', () => {
+    trigger.addEventListener('click', (event) => {
+      // Hover handles pointer devices; keep touch and keyboard activation available.
+      if (event instanceof PointerEvent && (event.pointerType === 'mouse' || event.pointerType === 'pen')) return;
       const shouldOpen = !item.classList.contains('is-open');
       closeDropdowns();
       item.classList.toggle('is-open', shouldOpen);
