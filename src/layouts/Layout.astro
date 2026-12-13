@@ -1,48 +1,31 @@
 ---
-/* ============================================================
-   Layout.astro
-   Base HTML shell used by every page.
-   ============================================================ */
 import '../styles/global.css';
-
 interface Props {
   title?: string;
   description?: string;
 }
-
 const {
   title = 'Momma Village',
   description = 'A postpartum and parenting village — support for every stage of the journey.',
 } = Astro.props;
 ---
-
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <title>{title}</title>
-
-    <!-- Google Fonts: Inter (body) + Playfair Display (elegant titles) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
   </head>
-  <body>
-    <slot />
-  </body>
+  <body><slot /></body>
 </html>
-
 <style is:global>
-  /* Ensure body fills the viewport */
-  html,
-  body {
-    min-height: 100%;
-  }
+  html, body { min-height: 100%; }
 </style>
