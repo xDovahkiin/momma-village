@@ -99,12 +99,9 @@ const resources = [
     });
 
     trigger.addEventListener('click', () => {
-      const shouldOpen = !item.classList.contains('is-open');
-      closeDropdowns();
-      if (shouldOpen) {
-        item.classList.add('is-open');
-        trigger.setAttribute('aria-expanded', 'true');
-      }
+      closeDropdowns(item);
+      item.classList.add('is-open');
+      trigger.setAttribute('aria-expanded', 'true');
     });
   });
 
