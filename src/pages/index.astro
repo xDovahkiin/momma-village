@@ -5,9 +5,9 @@
 
    SECTION MAP
    1. Header ............... navigation + search + cart
-   2. Hero ................. family photo + title overlay
+   2. Hero ................. family photo + title overlay + parallax
    3. Join CTA ............. yellow circle "JOIN OUR VILLAGES"
-   4. Villages grid ........ 6 cards (Teen → Preteen)
+   4. Villages grid ........ 6 cards (Teen → Preteen) with fade-in
    5. Two circle buttons ... About + Resources
    6. Footer ............... socials + copyright
    + FloatingElements ...... right-side socials + Let's Chat!
@@ -85,7 +85,7 @@ const villages = [
       This yellow circle sits between the hero and the grid.
       LINK: /join   ← placeholder – change when ready
     -->
-    <div class="join-cta-wrap">
+    <div class="join-cta-wrap animate-on-scroll">
       <CircleButton
         label="JOIN OUR VILLAGES"
         href="/join"
@@ -116,20 +116,24 @@ const villages = [
           LINK: /about   ← placeholder
           (same destination as the ABOUT nav item)
         -->
-        <CircleButton
-          label="ABOUT MOMMA VILLAGE"
-          href="/about"
-          size="lg"
-        />
+        <div class="animate-on-scroll">
+          <CircleButton
+            label="ABOUT MOMMA VILLAGE"
+            href="/about"
+            size="lg"
+          />
+        </div>
 
         <!--
           LINK: /resources   ← placeholder
         -->
-        <CircleButton
-          label="OUR RESOURCES"
-          href="/resources"
-          size="lg"
-        />
+        <div class="animate-on-scroll" style="transition-delay: 0.15s">
+          <CircleButton
+            label="OUR RESOURCES"
+            href="/resources"
+            size="lg"
+          />
+        </div>
       </div>
     </section>
   </main>
@@ -139,6 +143,35 @@ const villages = [
   <!-- Floating socials + Let's Chat button (right side) -->
   <FloatingElements />
 </Layout>
+
+<!-- Scroll-triggered fade-in for village cards + circles -->
+<script>
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          // optional: stop observing once visible
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.15,
+      rootMargin: '0px 0px -40px 0px',
+    }
+  );
+
+  // Watch village cards
+  document.querySelectorAll('.village-card').forEach((card) => {
+    observer.observe(card);
+  });
+
+  // Watch other animate-on-scroll elements
+  document.querySelectorAll('.animate-on-scroll').forEach((el) => {
+    observer.observe(el);
+  });
+</script>
 
 <style>
   /* ---- Join CTA that sits under the hero ---- */
@@ -174,6 +207,17 @@ const villages = [
     flex-wrap: wrap;
   }
 
+  /* Fade-up animation for non-card elements */
+  .animate-on-scroll {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .animate-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
   /* Responsive */
   @media (max-width: 900px) {
     .villages-grid {
@@ -190,6 +234,14 @@ const villages = [
     }
     .circles-row {
       gap: 2rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-on-scroll {
+      opacity: 1;
+      transform: none;
+      transition: none;
     }
   }
 </style>

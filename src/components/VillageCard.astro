@@ -35,9 +35,19 @@ const { title, href, image, alt = title } = Astro.props;
     display: block;
     aspect-ratio: 4 / 3;
     overflow: hidden;
-    border-radius: 4px;
+    border-radius: 6px;
     text-decoration: none;
     color: white;
+    /* for the fade-in animation */
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  /* class added by JS when the card enters the viewport */
+  .village-card.is-visible {
+    opacity: 1;
+    transform: translateY(0);
   }
 
   .card-bg {
@@ -45,7 +55,7 @@ const { title, href, image, alt = title } = Astro.props;
     inset: 0;
     background-size: cover;
     background-position: center;
-    transition: transform 0.5s ease;
+    transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   }
 
   .card-overlay {
@@ -57,7 +67,7 @@ const { title, href, image, alt = title } = Astro.props;
       rgba(0, 0, 0, 0.2) 50%,
       rgba(0, 0, 0, 0.1) 100%
     );
-    transition: background 0.3s ease;
+    transition: background 0.4s ease;
   }
 
   .card-title {
@@ -72,18 +82,33 @@ const { title, href, image, alt = title } = Astro.props;
     text-transform: uppercase;
     text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
     z-index: 2;
+    transition: transform 0.4s ease;
   }
 
-  /* Hover effects */
+  /* Hover effects – stronger zoom like the Wix site */
   .village-card:hover .card-bg {
-    transform: scale(1.05);
+    transform: scale(1.08);
   }
   .village-card:hover .card-overlay {
     background: linear-gradient(
       to top,
-      rgba(0, 0, 0, 0.65) 0%,
-      rgba(0, 0, 0, 0.3) 50%,
+      rgba(0, 0, 0, 0.68) 0%,
+      rgba(0, 0, 0, 0.32) 50%,
       rgba(0, 0, 0, 0.15) 100%
     );
+  }
+  .village-card:hover .card-title {
+    transform: translateY(-4px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .village-card {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    .village-card:hover .card-bg {
+      transform: none;
+    }
   }
 </style>

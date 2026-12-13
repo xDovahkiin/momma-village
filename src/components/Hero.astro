@@ -1,29 +1,32 @@
 ---
 /* ============================================================
    Hero.astro
-   Full-width hero with family photo + overlaid title.
+   Full-width hero with family photo + overlaid title + light parallax.
 
-   IMAGE: uses the family photo you provided
-   (src/assets/hero-family.jpg)
+   IMAGE: expects the family photo at /hero-family.jpg
+   (place the file in the public/ folder for most reliable Cloudflare deploys)
 
    TEXT (positioned lower-left, matching the Wix design):
    - Main title: MOMMA VILLAGE
    - Subtitle:   Let's do this together.
    ============================================================ */
-import { Image } from 'astro:assets';
-import heroImage from '../assets/hero-family.jpg';
 ---
 
-<section class="hero">
-  <div class="hero-image-wrap">
-    <Image
-      src={heroImage}
+<section class="hero" id="hero">
+  <div class="hero-image-wrap" id="hero-image-wrap">
+    <!-- 
+      Put your family photo in the public folder as:
+      public/hero-family.jpg
+
+      This is the most reliable way with Cloudflare.
+    -->
+    <img
+      src="/hero-family.jpg"
       alt="Momma Village family – parents with their three children smiling together"
-      widths={[800, 1200, 1600, 2000]}
-      sizes="100vw"
-      quality={85}
       class="hero-image"
-      priority
+      width="2000"
+      height="1333"
+      fetchpriority="high"
     />
     <!-- Soft gradient so text stays readable -->
     <div class="hero-overlay"></div>
@@ -34,6 +37,27 @@ import heroImage from '../assets/hero-family.jpg';
     <p class="hero-subtitle">Let's do this together.</p>
   </div>
 </section>
+
+<script>
+  // Light parallax on the hero image while scrolling
+  const heroWrap = document.getElementById('hero-image-wrap');
+  const hero = document.getElementById('hero');
+
+  if (heroWrap && hero) {
+    const onScroll = () => {
+      const rect = hero.getBoundingClientRect();
+      // Only apply while the hero is in view
+      if (rect.bottom > 0 && rect.top < window.innerHeight) {
+        const scrolled = window.scrollY;
+        // Move the image slightly slower than the scroll (parallax)
+        heroWrap.style.transform = `translateY(${scrolled * 0.25}px)`;
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll(); // run once on load
+  }
+</script>
 
 <style>
   .hero {
@@ -47,7 +71,8 @@ import heroImage from '../assets/hero-family.jpg';
 
   .hero-image-wrap {
     position: absolute;
-    inset: 0;
+    inset: -40px 0 0 0; /* extra height so parallax has room to move */
+    will-change: transform;
   }
 
   .hero-image {
@@ -55,6 +80,7 @@ import heroImage from '../assets/hero-family.jpg';
     height: 100%;
     object-fit: cover;
     object-position: center 25%;
+    display: block;
   }
 
   /* Gentle dark gradient from bottom-left so white text pops */
@@ -105,6 +131,13 @@ import heroImage from '../assets/hero-family.jpg';
     }
     .hero-content {
       padding-bottom: 3rem;
+    }
+  }
+
+  /* Respect users who prefer reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .hero-image-wrap {
+      transform: none !important;
     }
   }
 </style>
